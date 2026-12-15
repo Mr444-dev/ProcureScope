@@ -1,5 +1,7 @@
 # ProcureScope on Streamlit
 
+**[Open the live dashboard](https://procurescope-michael-rusinek.streamlit.app/)** · [Portfolio case study](https://portfolio.michaelrusinek.workers.dev/work/procurescope/)
+
 An interactive view of the same versioned, fixed 142-publication TED extract used by the browser and Tableau demos.
 
 ## Run locally
