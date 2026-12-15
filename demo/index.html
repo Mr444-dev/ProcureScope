@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProcureScope | Michael Rusinek</title>
+    <meta name="description" content="European procurement · TED Search API" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="snapshot.js"></script>
+    <script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16 0 31 8 16 16 1 8Z M1 12 16 20 31 12V18L16 26 1 18Z M1 22 16 30 31 22V24L16 32 1 24Z"
+            /></svg
+          >ProcureScope</strong
+        ><span class="tag">European procurement · TED Search API</span
+        ><a href="https://github.com/Mr444-dev/ProcureScope">Source ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">Poland &nbsp; / &nbsp; IT services &nbsp; / &nbsp; CPV 72</div>
+      <h1>A week in Polish IT procurement</h1>
+      <p>
+        Historical snapshot &nbsp; · &nbsp; 1–7 October 2026 &nbsp; · &nbsp; Place of performance
+        includes Poland
+      </p>
+      <div class="row spaced">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search buyers, notices or keywords"
+          aria-label="Search notices"
+        /><select id="type" aria-label="Notice type">
+          <option value="">All notice types</option></select
+        ><button id="reset">Clear filters</button>
+      </div>
+      <div class="audit" aria-label="Deadline coverage">
+        <label for="rule">Deadline rule</label>
+        <select id="rule"><option value="lot">Tender lots first</option><option value="generic">Generic field only</option></select>
+        <label><input id="review" type="checkbox" /> Dates before publication only</label>
+        <span id="delta" aria-live="polite"></span>
+      </div>
+      <div class="numbers" aria-live="polite">
+        <div><small>Notices</small><span class="big" id="total"></span></div>
+        <div><small>Buyer labels</small><span class="big" id="buyers"></span></div>
+        <div><small>With a deadline</small><span class="big" id="dates"></span></div>
+        <div><small>Standard contract notices</small><span class="big" id="contracts"></span></div>
+      </div>
+      <div class="split">
+        <section class="panel">
+          <div class="row even">
+            <h2>Publication volume</h2>
+            <small>Filter by day</small>
+          </div>
+          <div id="week"></div>
+        </section>
+        <section class="panel">
+          <h2>Most frequent buyers</h2>
+          <div id="top"></div>
+        </section>
+      </div>
+      <section class="panel spaced">
+        <div class="row even">
+          <h2>Notice register</h2>
+          <button id="export">Download CSV ↓</button>
+        </div>
+        <div id="results"></div>
+        <div class="row even">
+          <button id="back">← Previous</button><span id="page"></span
+          ><button id="next">Next →</button>
+        </div>
+      </section>
+      <p class="mini">
+        Source ·
+        <a href="https://ted.europa.eu/">TED, Publications Office of the European Union</a>. A
+        notice is a publication. One procurement can generate several notices. Buyer labels are
+        distinct normalized strings. The default rule keeps the earliest tender date across lots and falls back to the generic field. The alternate rule uses only the generic field from the same 142 publication IDs. A date before publication needs review. Open the source for current lot terms. <a href="https://github.com/Mr444-dev/ProcureScope/tree/main/tableau">Data and definitions ↗</a>
+      </p>
+      <details class="spaced">
+        <summary>Query and original response fingerprint</summary>
+        <code id="origin"></code>
+      </details>
+    </main>
+  </body>
+</html>

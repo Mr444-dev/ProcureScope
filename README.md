@@ -1,158 +1,50 @@
 # ProcureScope
 
-![ProcureScope architecture snapshot: TED Search API, Python ingestion, MinIO Bronze, PostgreSQL, dbt and Metabase query layer. Generated from repository documentation; no live procurement counts or dashboard are shown.](docs/screenshots/procurescope-analytics-showcase.png)
+Which public buyers published IT notices in Poland? Start with a week of European TED records, select a day and open an individual notice on TED. Download the filtered rows as CSV to investigate further.
 
-**Hurtownia danych o publicznych przetargach IT z miejscem realizacji w Polsce.**
-ProcureScope pobiera ogłoszenia z TED, archiwizuje niezmienioną odpowiedź API, zapisuje
-uporządkowane rekordy w PostgreSQL i buduje modele analityczne przez dbt. Airflow
-uruchamia codzienny przyrost, a Metabase udostępnia gotowe zapytania do raportów.
+![The ProcureScope explorer showing 142 TED notices by publication day and buyer](docs/interactive-preview.jpg)
 
-> To projekt portfolio do monitorowania i analizy danych. Nie składa ofert, nie jest
-> poradą prawną i nie gwarantuje kompletności rynku. Każdy rekord prowadzi z powrotem
-> do widoku źródłowego TED, jeśli rekord ma numer publikacji.
+**[Explore 142 notices](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/)** · [Case study](https://portfolio.michaelrusinek.workers.dev/work/procurescope/) · [Browser source](demo/)
 
-## Co jest już w repozytorium
+**Snapshot.** The public Search API returned 142 notices matching CPV 72 and a place of performance including Poland from 1 to 7 October 2026. A notice is a publication. Several publications can concern one procurement. Buyer counts use distinct normalized labels.
 
-- klient TED Search API v3 z iteracyjnym pobieraniem, retry i zachowaniem stron;
-- niezmienne pliki Bronze JSON oraz manifest z zapytaniem, czasem i SHA-256;
-- tabela wersji ogłoszeń, historia przebiegów i kwarantanna błędnych rekordów;
-- deterministyczne klucze i UPSERT, żeby ponowne uruchomienie nie tworzyło kopii;
-- modele dbt dla szans IT, terminów, zamawiających, zmian źródłowych i pokrycia danych;
-- harmonogram Airflow, lokalne środowisko Docker Compose i konfiguracja Metabase;
-- dokumentacja architektury, modelu danych, obsługi, źródeł i przygotowania do rozmowy.
+**[Inspect the deadline analysis](tableau/)** · [Download the rows](tableau/Notices.csv) · [Rebuild the comparison](scripts/tableau_snapshot.py)
 
-## Architektura
+**Try it.** Switch between the two extraction rules. Limit the view to dates before publication and open the linked notice. Under the lot rule, 679055-2026 needs review. A recorded date is a candidate for inspection, not proof of an open opportunity.
 
-    TED Search API v3 -> Python: pobieranie i walidacja -> MinIO: niezmienne odpowiedzi JSON
-                                                    -> PostgreSQL: ogłoszenia i kwarantanna
-    Airflow: harmonogram -> Python -> dbt: modele analityczne -> Metabase: raporty
+**What changed.** The generic deadline field yielded four dates. Reading tender deadlines at lot level first increased coverage to 91 notices in this extract. The explorer shows the earliest available date. Award notices may have no tender deadline. Refer to the source before acting on dates.
 
-Przebieg zapisuje każdą odebraną stronę **przed parsowaniem**. Błąd parsera trafia do
-rejected_records, a źródłowy JSON pozostaje w Bronze. Archiwum umożliwia przyszłe
-ponowne parsowanie, ale wersja 0.1 nie udostępnia jeszcze polecenia reprocess. W razie
-przerwania pobrania przebieg otrzymuje status failed; rozpoczęte strony pozostają
-dostępne do audytu.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory demo` and open [localhost:8000](http://localhost:8000/). The browser view needs no account or API key.
 
-## Uruchomienie lokalne
+## From public records to a report
 
-Wymagane są Docker Desktop z Compose v2 oraz dostęp do Internetu. W PowerShell,
-uruchomionym w katalogu repozytorium:
+| Stage | Responsibility | Inspect |
+| --- | --- | --- |
+| Search | Request TED notices with an explicit date range and classification | [Client](src/procurescope/ted.py) |
+| Archive | Keep the raw response and digest for later investigation | [Storage](src/procurescope/storage.py) |
+| Normalize | Derive deterministic keys and extract selected fields | [Normalizer](src/procurescope/normalize.py) |
+| Model | Organize reporting tables in PostgreSQL | [dbt](dbt/) |
+| Report | Review buyer activity, coverage and deadlines | [Metabase queries](metabase/questions.sql) |
 
-    Copy-Item .env.example .env
+The static explorer uses the same Python normalizer directly on a single complete API page. The full pipeline adds MinIO, PostgreSQL, Airflow and dbt. Its Metabase questions are supplied as SQL for manual setup.
 
-Zmień hasła w .env przed startem. Po zmianie hasła PostgreSQL zaktualizuj
-POSTGRES_PASSWORD, DATABASE_URL i AIRFLOW__DATABASE__SQL_ALCHEMY_CONN w .env.
-Compose przekazuje hasło do Metabase i dbt. Po zmianie hasła MinIO zaktualizuj
-S3_SECRET_KEY.
+![ProcureScope data flow](docs/screenshots/procurescope-analytics-showcase.png)
 
-Uruchom podstawowe usługi:
+## Rebuild the explorer
 
-    docker compose up --build -d
-    docker compose ps
+Use Python 3.11 or newer with `requests` installed. Run `python scripts/export_explorer.py` from the repository root. To work offline, pass `--archive path/to/response.json` with a saved response for the same query. The exporter rejects incomplete pages and duplicate publication numbers. A fresh response may differ from the original capture. The fingerprint identifies the raw response, including API metadata.
 
-Interfejsy lokalne:
+## Run the full pipeline
 
-| Usługa | Adres | Dane demo |
-|---|---|---|
-| Airflow | http://localhost:8080 | użytkownik i hasło z .env |
-| Metabase | http://localhost:3000 | pierwsza konfiguracja w przeglądarce |
-| MinIO Console | http://localhost:9001 | wartości MINIO_ROOT_USER i MINIO_ROOT_PASSWORD |
-| PostgreSQL | localhost:5432 | baza procurescope |
+Copy `.env.example` to `.env` and set your own local credentials. Keep the two PostgreSQL connection strings and MinIO secret consistent with their service credentials.
 
-W Airflow włącz DAG procurescope_daily, aby uruchomić harmonogram. Krótki import
-demonstracyjny można wykonać bez czekania na scheduler:
+```sh
+docker compose up --build -d
+docker compose ps
+docker compose --profile manual run --rm ingest python -m procurescope.cli ingest --days 7
+docker compose --profile manual run --rm dbt
+```
 
-    docker compose --profile manual run --rm ingest python -m procurescope.cli ingest --days 7
+Open Airflow on port 8080 to enable `procurescope_daily`. Connect Metabase on port 3000 to the internal PostgreSQL service at `postgres:5432`, database `procurescope`. See the [Polish setup guide](README.pl.md) for all settings and known limitations.
 
-Pełny backfill około 18 miesięcy uruchom z `--days 548`.
-
-Po pobraniu i zapisaniu danych zbuduj modele:
-
-    docker compose --profile manual run --rm dbt
-
-Polecenie może pobrać duży zakres z TED. Krótszy, jawny zakres do pierwszego przebiegu:
-
-    docker compose --profile manual run --rm ingest python -m procurescope.cli ingest --days 14
-
-Daty są włączne. API TED udostępnia publiczne wyszukiwanie bez klucza API. Repozytorium
-nie zawiera tokenów ani skopiowanych zbiorów TED.
-
-### Pierwsze połączenie Metabase
-
-Podczas konfiguracji Metabase dodaj bazę PostgreSQL:
-
-- host: postgres
-- port: 5432
-- baza: procurescope
-- użytkownik i hasło: z .env
-- schemat: analytics (modele dbt) lub public (tabele źródłowe)
-
-Gotowe zapytania znajdują się w metabase/questions.sql. Zapisz je w Metabase jako
-pytania SQL i dodaj do dashboardu: „Terminy”, „Aktywność zamawiających”, „Zmiany w TED”,
-„Pokrycie danych” i „Dostępne wyniki”. Repozytorium udostępnia zapytania i modele,
-ale nie automatycznie utworzony dashboard Metabase.
-
-## Polecenia developerskie
-
-Do lokalnego uruchamiania poza Dockerem zainstaluj projekt i ustaw własne adresy
-PostgreSQL/MinIO w środowisku:
-
-    py -3.11 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install -e .
-    $env:DATABASE_URL = "postgresql://procurescope:haslo@localhost:5432/procurescope"
-    $env:STORAGE_BACKEND = "local"
-    procurescope init-db
-    procurescope ingest --days 14
-
-Quality gate w GitHub Actions uruchamia Ruff i sprawdza kompilację modułów Pythona.
-Kontrole danych dbt są opisane przy modelach; uruchamia je dbt build.
-
-## Zakres i świadome ograniczenia
-
-- Zakres domyślny to daty publikacji, rodzina CPV 72* i miejsce realizacji POL.
-  Kraj zamawiającego pozostaje osobnym polem.
-- publication-number, notice-identifier i wersja są przechowywane oddzielnie.
-  Klucz rekordu budowany jest z identyfikatora źródła i wersji; bezpieczne połączenie
-  ogłoszeń w jedno postępowanie korzysta wyłącznie z procedure_identifier.
-- Rozstrzygnięcia są zachowane jako pola źródłowe, jeśli API je zwróci. Wartości
-  szacunkowe i wartości udzielonych zamówień nie są sumowane. award_fields jest
-  surowym podsumowaniem dostępnych pól wynikowych, a nie znormalizowanym faktem na
-  poziomie części.
-- Różne waluty nie są przeliczane. Puste pola mogą być zgodne z typem ogłoszenia i
-  nie są automatycznie usuwane.
-- Pola wielojęzyczne są wybierane w kolejności polski, angielski, a potem pozostałe
-  języki. Jeśli TED zwróci wiele różnych terminów dla części, kolumna `deadline`
-  przechowuje najwcześniejszy dostępny dzień; pełne dane pozostają w `source_payload`.
-- `last_seen_at` oznacza ponowne pobranie rekordu, a `source_changed_at` zmianę treści
-  zwróconej przez TED. Samo odświeżenie identycznego ogłoszenia nie zmienia
-  `source_changed_at`.
-- TED zawiera formularze eForms i starsze formularze. Parser przyjmuje niejednorodne
-  wartości, a Silver zachowuje pełny rekord źródłowy. Wersja 0.1 nie ma jeszcze
-  polecenia do ponownego parsowania istniejącego Bronze bez pobrania z API.
-- Okno przyrostu można zmienić przez przekazanie zakresu dat; dzienny DAG pobiera
-  bieżący dzień i 14 poprzednich dni.
-- Połączenie zamawiających po nazwie nie jest tożsamością prawną. Raporty grupują
-  po nazwie i kraju wyłącznie dla wygody.
-
-Szczegóły: docs/ARCHITECTURE.md, docs/DATA_DICTIONARY.md i docs/OPERATIONS.md.
-
-## Źródła i atrybucja
-
-ProcureScope korzysta z publicznego TED Search API. Zachowaj atrybucję do TED przy
-ponownym wykorzystaniu jego danych i sprawdź aktualne warunki TED przed komercyjnym
-wdrożeniem.
-
-- [TED Search API v3](https://docs.ted.europa.eu/api/latest/search.html)
-- [Pobieranie danych i tryby stronicowania](https://docs.ted.europa.eu/ODS/latest/reuse/search-api.html)
-- [Lista pól wyszukiwarki TED](https://docs.ted.europa.eu/ODS/latest/reuse/field-list.html)
-- [Pomoc TED: składnia wyszukiwania eksperckiego](https://ted.europa.eu/en/help/search-browse)
-- [Klasyfikacja CPV](https://docs.ted.europa.eu/eforms/latest/reference/code-lists/cpv.html)
-- [Ponowne wykorzystanie danych TED](https://docs.ted.europa.eu/ODS/latest/reuse/index.html)
-
-Oryginalny kod i dokumentacja ProcureScope autorstwa Michała Rusinka (Mr444-dev) są chronione prawem autorskim; wszystkie prawa zastrzeżone. Nie udzielam licencji na dalsze kopiowanie, modyfikowanie, rozpowszechnianie ani komercyjne użycie. Dane TED i inne materiały zewnętrzne podlegają odrębnym warunkom — zobacz [NOTICE](NOTICE) oraz [LICENSE](LICENSE).
-
-## Współtworzenie
-
-Zgłoszenia i poprawki są mile widziane. Przed pull requestem przeczytaj
-CONTRIBUTING.md. Zasady zgłaszania problemów bezpieczeństwa opisuje SECURITY.md.
+Data from [Tenders Electronic Daily](https://ted.europa.eu/), Publications Office of the European Union. The explorer includes selected fields and derived dates only. See [NOTICE](NOTICE), [TED reuse](https://docs.ted.europa.eu/ODS/latest/reuse/index.html) and [code license](LICENSE).

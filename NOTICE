@@ -3,8 +3,7 @@ Original ProcureScope code and documentation authored by Michał Rusinek (Mr444-
 Data source: Tenders Electronic Daily (TED), Publications Office of the
 European Union, https://ted.europa.eu/
 
-TED notices are retrieved at runtime from the public TED Search API. No TED
-dataset is bundled with this repository. When reusing TED data, retain source
+TED notices are retrieved at runtime from the public TED Search API. The offline explorer includes selected normalized fields from 142 notices published 1 to 7 October 2026. Each publication links back to TED. The extractor computes an earliest deadline and distinct buyer labels. When reusing TED data, retain source
 attribution and check the current TED reuse terms:
 https://docs.ted.europa.eu/ODS/latest/reuse/index.html
 

@@ -176,9 +176,12 @@ def normalize_notice(record: dict[str, Any]) -> dict[str, Any]:
             "organisation-country-buyer",
         )
     )
-    deadline = _parse_date(
-        _lookup(record, "deadline", "deadline-date-lot", "deadline-date-part")
-    )
+    # Prefer the dates supplied per tender lot, regardless of field order in the response.
+    deadline = _parse_date(_lookup(record, "deadline-receipt-tender-date-lot"))
+    if deadline is None:
+        deadline = _parse_date(
+            _lookup(record, "deadline", "deadline-date-lot", "deadline-date-part")
+        )
     cpv_codes = _code_values(
         _lookup(record, "classification-cpv", "main-classification-proc")
     )

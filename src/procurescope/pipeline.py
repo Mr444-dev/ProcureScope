@@ -23,6 +23,7 @@ TED_FIELDS = [
     "buyer-name",
     "organisation-country-buyer",
     "deadline",
+    "deadline-receipt-tender-date-lot",
     "classification-cpv",
     "place-of-performance",
     "procedure-identifier",
