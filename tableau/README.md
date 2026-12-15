@@ -1,5 +1,9 @@
 # Tender deadline coverage
 
+[Download the Tableau workbook](TED%20Deadline%20Coverage.twbx) · [Read the Maven case study](https://mavenshowcase.com/project/58522)
+
+Open the packaged workbook in Tableau Public Desktop. It includes a Hyper extract, so it works offline. Compare both rules on the same vertical scale and use the review indicator to isolate the one date that predates publication.
+
 [Explore the publications](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) · [Data for the workbook](Notices.csv) · [Rebuild the CSV](../scripts/tableau_snapshot.py)
 
 **Question.** How many publications can supply a candidate date for review? This is a fixed comparison of two TED responses with the same 142 publication numbers. The search covers 1 to 7 October 2026, CPV prefix 72 and a place of performance that includes Poland. No refresh is scheduled.

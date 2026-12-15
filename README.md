@@ -8,7 +8,7 @@ Which public buyers published IT notices in Poland? Start with a week of Europea
 
 **Snapshot.** The public Search API returned 142 notices matching CPV 72 and a place of performance including Poland from 1 to 7 October 2026. A notice is a publication. Several publications can concern one procurement. Buyer counts use distinct normalized labels.
 
-**[Inspect the deadline analysis](tableau/)** · [Download the rows](tableau/Notices.csv) · [Rebuild the comparison](scripts/tableau_snapshot.py)
+**[Inspect the deadline analysis](tableau/)** · [Tableau workbook](tableau/TED%20Deadline%20Coverage.twbx) · [Maven case study](https://mavenshowcase.com/project/58522) · [Download the rows](tableau/Notices.csv) · [Rebuild the comparison](scripts/tableau_snapshot.py)
 
 **Try it.** Switch between the two extraction rules. Limit the view to dates before publication and open the linked notice. Under the lot rule, 679055-2026 needs review. A recorded date is a candidate for inspection, not proof of an open opportunity.
 
