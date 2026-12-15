@@ -8,7 +8,7 @@ Which public buyers published IT notices in Poland? Start with a week of Europea
 
 **Snapshot.** The public Search API returned 142 notices matching CPV 72 and a place of performance including Poland from 1 to 7 October 2026. A notice is a publication. Several publications can concern one procurement. Buyer counts use distinct normalized labels.
 
-**[Inspect the deadline analysis](tableau/)** · [Tableau workbook](tableau/TED%20Deadline%20Coverage.twbx) · [Maven case study](https://mavenshowcase.com/project/58522) · [Download the rows](tableau/Notices.csv) · [Rebuild the comparison](scripts/tableau_snapshot.py)
+**[Inspect the deadline analysis](tableau/)** · [Tableau workbook](tableau/TED%20Deadline%20Coverage.twbx) · [Maven case study](https://mavenshowcase.com/project/58522) · [Streamlit app source](streamlit/streamlit_app.py) · [Download the rows](tableau/Notices.csv) · [Rebuild the comparison](scripts/tableau_snapshot.py)
 
 **Try it.** Switch between the two extraction rules. Limit the view to dates before publication and open the linked notice. Under the lot rule, 679055-2026 needs review. A recorded date is a candidate for inspection, not proof of an open opportunity.
 
@@ -29,6 +29,10 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --dir
 The static explorer uses the same Python normalizer directly on a single complete API page. The full pipeline adds MinIO, PostgreSQL, Airflow and dbt. Its Metabase questions are supplied as SQL for manual setup.
 
 ![ProcureScope data flow](docs/screenshots/procurescope-analytics-showcase.png)
+
+## Streamlit dashboard
+
+See [Streamlit deployment notes](streamlit/README.md) to run or publish the interactive dashboard. The entrypoint is `streamlit/streamlit_app.py`.
 
 ## Rebuild the explorer
 
