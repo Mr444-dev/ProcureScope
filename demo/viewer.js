@@ -40,9 +40,15 @@ function show() {
     text.append(node('strong', r.buyer), node('p', r.title));
     const right = node('div', labels[r.kind] || r.kind);
     if (r.deadline) {
-      const field = node('small', (r.deadline < r.date ? 'Review · ' : 'Due ') + r.deadline);
+      const field = node('small', (r.deadline < r.date ? 'Review · ' : 'Candidate ') + r.deadline);
       if (r.deadline < r.date) field.className = 'warning';
       right.append(field);
+    }
+    if (r.comparison === 'changed') {
+      const other = $('rule').value === 'generic' ? 'Lot ' + r.lotFirst : 'Generic ' + r.generic;
+      const difference = node('small', other);
+      difference.className = 'warning';
+      right.append(difference);
     }
     article.append(left, text, right);
     $('results').append(article);
@@ -56,19 +62,26 @@ function show() {
 }
 function render() {
   const q = tidy($('search').value.trim());
-  const candidates = snapshot.rows.map(r => ({
-    ...r, lotFirst: r.deadline, generic: genericDates[r.id] || null,
-    deadline: $('rule').value === 'generic' ? genericDates[r.id] || null : r.deadline,
-  }));
+  const candidates = snapshot.rows.map(r => {
+    const generic = genericDates[r.id] || null;
+    const lotFirst = r.deadline || generic;
+    const comparison = !lotFirst ? 'missing' : !generic ? 'added' :
+      generic !== lotFirst ? 'changed' : 'matched';
+    const deadline = $('rule').value === 'generic' ? generic : lotFirst;
+    return { ...r, generic, lotFirst, comparison, deadline,
+      review: Boolean(deadline && deadline < r.date) };
+  });
   const all = candidates.filter(
     (r) =>
-      (!$('review').checked || (r.deadline && r.deadline < r.date)) &&
+      (!$('review').checked || r.review) &&
+      (!$('comparison').value || $('comparison').value === r.comparison) &&
       (!$('type').value || r.kind === $('type').value) &&
       tidy([r.id, r.buyer, r.title].join(' ')).includes(q),
   );
   rows = all.filter((r) => !day || r.date === date(day));
-  $('delta').textContent = 'Same rows · Generic ' + rows.filter(r => r.generic).length +
-    ' / Lot first ' + rows.filter(r => r.lotFirst).length;
+  $('delta').textContent = 'Generic ' + rows.filter(r => r.generic).length +
+    ' · Lot first ' + rows.filter(r => r.lotFirst).length +
+    ' · Conflicts ' + rows.filter(r => r.comparison === 'changed').length;
   const buyers = new Map();
   for (const r of rows) buyers.set(r.buyer, (buyers.get(r.buyer) || 0) + 1);
   $('total').textContent = rows.length;
@@ -120,10 +133,12 @@ function render() {
   page = 0;
   show();
 }
-$('rule').onchange = $('review').onchange = $('type').onchange = $('search').oninput = render;
+for (const id of ['rule', 'comparison', 'review', 'type']) $(id).onchange = render;
+$('search').oninput = render;
 $('reset').onclick = () => {
   $('search').value = $('type').value = '';
   $('review').checked = false;
+  $('comparison').value = '';
   $('rule').value = 'lot';
   day = 0;
   render();
@@ -137,7 +152,7 @@ $('back').onclick = () => {
   show();
 };
 $('export').onclick = () => {
-  const keys = ['id', 'buyer', 'title', 'kind', 'date', 'generic', 'lotFirst', 'deadline'];
+  const keys = ['id', 'buyer', 'title', 'kind', 'date', 'generic', 'lotFirst', 'deadline', 'comparison', 'review'];
   const quote = (x) =>
     '"' +
     String(x ?? '')

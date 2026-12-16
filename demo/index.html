@@ -43,7 +43,13 @@
       <div class="audit" aria-label="Deadline coverage">
         <label for="rule">Deadline rule</label>
         <select id="rule"><option value="lot">Tender lots first</option><option value="generic">Generic field only</option></select>
-        <label><input id="review" type="checkbox" /> Dates before publication only</label>
+        <select id="comparison" aria-label="Compare date fields">
+          <option value="">All publications</option>
+          <option value="added">Date recovered from lots</option>
+          <option value="changed">Conflicting dates</option>
+          <option value="missing">Both dates missing</option>
+        </select>
+        <label><input id="review" type="checkbox" /> Before publication</label>
         <span id="delta" aria-live="polite"></span>
       </div>
       <div class="numbers" aria-live="polite">

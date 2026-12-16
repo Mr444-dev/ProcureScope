@@ -15,10 +15,22 @@ def _normal_key(value: str) -> str:
 
 
 def _lookup(record: dict[str, Any], *names: str) -> Any:
+    # Prefer the declared field, even when the API reorders its JSON keys.
+    # Resolve spelling variants consistently after an exact match.
+    matches: dict[str, list[str]] = {}
     wanted = {_normal_key(name) for name in names}
     for key, value in record.items():
-        if _normal_key(str(key)) in wanted:
-            return value
+        if value is None or (isinstance(value, str) and not value.strip()):
+            continue
+        if isinstance(value, list | dict) and not value:
+            continue
+        normalized = _normal_key(str(key))
+        if normalized in wanted:
+            matches.setdefault(normalized, []).append(key)
+    for name in names:
+        keys = matches.get(_normal_key(name))
+        if keys:
+            return record[name if name in keys else min(keys, key=str)]
     return None
 
 
@@ -63,13 +75,24 @@ def _parse_date(value: Any) -> date | None:
     text = _flatten_text(value)
     if not text:
         return None
-    candidates = (text, text[:10], text.replace("-", "")[:8])
-    for candidate in candidates:
-        for fmt in ("%Y-%m-%d", "%Y%m%d", "%Y-%m-%dT%H:%M:%S"):
-            try:
-                return datetime.strptime(candidate, fmt).date()
-            except ValueError:
-                pass
+    # TED date fields can carry an XML date offset. Keep the published local day.
+    day = r"(\d{4}-\d{2}-\d{2}|\d{8})"
+    match = re.fullmatch(day + r"(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))?", text)
+    try:
+        if match:
+            return date.fromisoformat(match[1])
+        if re.match(day + r"[T ]\d{2}:\d{2}", text):
+            return datetime.fromisoformat(text).date()
+    except ValueError:
+        return None
+    return None
+
+
+def _first_date(record: dict[str, Any], *fields: str) -> date | None:
+    for field in fields:
+        candidate = _parse_date(_lookup(record, field))
+        if candidate is not None:
+            return candidate
     return None
 
 
@@ -139,7 +162,7 @@ def normalize_notice(record: dict[str, Any]) -> dict[str, Any]:
     notice_identifier = _flatten_text(
         _lookup(record, "notice-identifier", "notice-id")
     )
-    publication_date = _parse_date(_lookup(record, "publication-date", "PD"))
+    publication_date = _first_date(record, "publication-date", "PD")
     version = _flatten_text(_lookup(record, "notice-version", "version"))
     identity = notice_identifier or publication_number
     if not identity:
@@ -177,11 +200,13 @@ def normalize_notice(record: dict[str, Any]) -> dict[str, Any]:
         )
     )
     # Prefer the dates supplied per tender lot, regardless of field order in the response.
-    deadline = _parse_date(_lookup(record, "deadline-receipt-tender-date-lot"))
-    if deadline is None:
-        deadline = _parse_date(
-            _lookup(record, "deadline", "deadline-date-lot", "deadline-date-part")
-        )
+    deadline = _first_date(
+        record,
+        "deadline-receipt-tender-date-lot",
+        "deadline",
+        "deadline-date-lot",
+        "deadline-date-part",
+    )
     cpv_codes = _code_values(
         _lookup(record, "classification-cpv", "main-classification-proc")
     )
