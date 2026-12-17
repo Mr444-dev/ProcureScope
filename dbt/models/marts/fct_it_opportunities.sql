@@ -23,6 +23,12 @@ select
         when deadline < current_date then 'deadline_passed'
         else 'deadline_open'
     end as deadline_status,
+    case
+        when deadline is null then 'missing'
+        when publication_date is null then 'publication_unknown'
+        when deadline < publication_date then 'before_publication'
+        else 'chronological'
+    end as deadline_quality,
     award_fields <> '{}'::jsonb as has_award_fields,
     ingestion_run_id,
     first_seen_at,

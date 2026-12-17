@@ -4,6 +4,8 @@ with summary as (
         count(*) filter (where title is not null) as with_title,
         count(*) filter (where buyer_name is not null) as with_buyer,
         count(*) filter (where deadline is not null) as with_deadline,
+        count(*) filter (where deadline < publication_date) as before_publication,
+        count(*) filter (where deadline >= publication_date) as chronological_deadlines,
         count(*) filter (where jsonb_array_length(cpv_codes) > 0) as with_cpv,
         count(*) filter (where jsonb_array_length(performance_locations) > 0) as with_place,
         count(*) filter (where award_fields <> '{}'::jsonb) as with_award_fields
@@ -15,6 +17,8 @@ select
     with_title,
     with_buyer,
     with_deadline,
+    before_publication,
+    chronological_deadlines,
     with_cpv,
     with_place,
     with_award_fields,

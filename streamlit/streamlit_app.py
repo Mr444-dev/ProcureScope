@@ -116,7 +116,17 @@ with st.sidebar:
             filtered["Buyer"].str.contains(buyer_query.strip(), case=False, na=False)
         ]
     review_only = st.checkbox("Dates before publication", value=False)
-    date_values = filtered[date_field]
+    comparison = st.selectbox("Compare date fields", [
+        "All publications", "Conflicting dates", "Date recovered from lots", "Both dates missing",
+    ])
+    generic = filtered["GenericDate"]
+    lot_first = filtered["Selected deadline"]
+    if comparison == "Conflicting dates":
+        filtered = filtered[generic.notna() & lot_first.notna() & (generic != lot_first)]
+    elif comparison == "Date recovered from lots":
+        filtered = filtered[generic.isna() & lot_first.notna()]
+    elif comparison == "Both dates missing":
+        filtered = filtered[lot_first.isna()]
     if review_only:
         filtered = filtered[filtered[date_field] < filtered["Published"]]
     st.caption("Dates and counts describe the archived extract. TED may have changed since retrieval.")
@@ -128,6 +138,7 @@ lot_share = lot_count / len(records)
 change = int((records["GenericDate"].notna() & records["Selected deadline"].notna() &
               (records["GenericDate"] != records["Selected deadline"])).sum())
 
+st.subheader("Full extract before filters")
 left, right = st.columns(2)
 with left:
     st.metric("Publications with a generic date", f"{generic_count} / {len(records)}", f"{generic_share:.1%}")
@@ -192,13 +203,13 @@ selected["Days from publication"] = (
 selected = selected.sort_values(
     ["Candidate deadline", "Published", "Publication"], na_position="last"
 )
-exception_count = int((records["Selected deadline"] < records["Published"]).sum())
+exception_count = int((selected["Days from publication"] < 0).sum())
 
 st.divider()
 st.subheader("Publication-level evidence")
 st.caption(
     f"{len(filtered)} of {len(records)} publications shown. "
-    f"{exception_count} candidate date(s) in the full extract precede publication."
+    f"{exception_count} selected candidate date(s) in this view precede publication."
 )
 display_columns = [
     "Publication", "Published", "Type", "Buyer", "GenericDate", "TenderDate",

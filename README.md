@@ -16,6 +16,18 @@ Which public buyers published IT notices in Poland? Start with a week of Europea
 
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory demo` and open [localhost:8000](http://localhost:8000/). The browser view needs no account or API key.
 
+## Reproduce the decision in SQL
+
+[Databricks and Jupyter notebook](databricks/TED_deadline_review.ipynb) · [Run record and data flow](databricks/)
+
+The same SQL ran on Databricks Serverless and local SQLite. The two fields cover 4 and 91 of 142 publications. Of the 91 candidates, one precedes publication. Four dates disagree across fields. The notebook returns the individual TED links for manual review.
+
+## Inspect a disagreement
+
+Select **Conflicting dates** in the [explorer](demo/) or Streamlit. All four publications with a generic date also have a different tender date. For [686273-2026](https://ted.europa.eu/en/notice/-/detail/686273-2026), the notice appeared on 6 October. The generic field says 10 July and the earliest tender date says 14 October. Switch the rule and enable **Before publication** to see how that changes the review queue. Check the relevant lot in TED before acting.
+
+The 87 additional dates measure coverage. They do not establish that a tender is still accepting bids. The normalizer reads fields in declared priority order, skips unusable dates and keeps the earliest valid day within the first usable field. The dbt fact retains questionable rows with a `deadline_quality` label. The upcoming report requires a known publication day on or before the deadline. The explorer CSV preserves both candidates, the comparison and the review flag.
+
 ## From public records to a report
 
 | Stage | Responsibility | Inspect |

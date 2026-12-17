@@ -12,3 +12,4 @@ select
     source_changed_at
 from {{ ref('fct_it_opportunities') }}
 where deadline >= current_date
+    and deadline_quality = 'chronological'
