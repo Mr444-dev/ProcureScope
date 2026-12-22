@@ -55,6 +55,8 @@ class TedSearchClient:
     def iter_pages(self, query: str, fields: list[str]) -> Iterator[SearchPage]:
         token: str | None = None
         page_number = 0
+        received = 0
+        expected = None
         seen_tokens: set[str] = set()
 
         while True:
@@ -89,6 +91,21 @@ class TedSearchClient:
 
             next_token = payload.get("iterationNextToken")
             timed_out = payload.get("timedOut") is True
+            # TED can issue fresh continuation tokens even after the last result.
+            # A token alone therefore cannot establish forward progress.
+            batch = payload.get("notices")
+            total = payload.get("totalNoticeCount")
+            if not isinstance(batch, list) or type(total) is not int or total < 0:
+                raise ValueError("Invalid TED page shape")
+            if expected is None:
+                expected = total
+            received += len(batch)
+            if total != expected or received > expected:
+                raise RuntimeError("TED count changed during pagination")
+            if received == expected:
+                next_token = None
+            elif not batch or not next_token:
+                raise RuntimeError("TED pagination stopped before the advertised count")
             if next_token and next_token in seen_tokens:
                 raise RuntimeError("TED repeated an iteration token; stopping to avoid a loop")
             if next_token:

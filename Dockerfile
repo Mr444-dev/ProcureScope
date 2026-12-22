@@ -1,6 +1,7 @@
 FROM apache/airflow:2.10.5-python3.11
 
 USER root
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /opt/airflow/app && chown airflow:root /opt/airflow/app
 USER airflow
 WORKDIR /opt/airflow/app

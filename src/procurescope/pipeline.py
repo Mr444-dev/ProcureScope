@@ -90,6 +90,9 @@ def run_pipeline(
             )
             store.write_page(raw_key, page.body, metadata)
 
+            if page.timed_out:
+                raise RuntimeError("Archived timed-out page without committing partial rows")
+
             normalized_page = []
             rejected_page = []
             for record in received:
