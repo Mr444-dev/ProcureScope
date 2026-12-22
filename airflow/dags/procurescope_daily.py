@@ -11,6 +11,14 @@ LOGGER = logging.getLogger(__name__)
 LOCAL_TZ = pendulum.timezone("Europe/Warsaw")
 
 
+def log_failure(context):
+    task_info = context["task_instance"]
+    LOGGER.error(
+        "pipeline_failure dag=%s task=%s run=%s attempt=%s",
+        task_info.dag_id, task_info.task_id, task_info.run_id, task_info.try_number,
+    )
+
+
 @dag(
     dag_id="procurescope_daily",
     description="Daily TED IT procurement ingestion with a 14-day correction window.",
@@ -18,9 +26,12 @@ LOCAL_TZ = pendulum.timezone("Europe/Warsaw")
     start_date=pendulum.datetime(2025, 1, 1, tz=LOCAL_TZ),
     catchup=False,
     max_active_runs=1,
+    dagrun_timeout=timedelta(hours=5),
     default_args={
         "owner": "procurescope",
         "retries": 3,
+        "on_failure_callback": log_failure,
+        "retry_exponential_backoff": True,
         "retry_delay": timedelta(minutes=5),
         "execution_timeout": timedelta(hours=2),
     },
@@ -57,3 +68,4 @@ def procurescope_daily():
 
 
 procurescope_daily()
+
