@@ -6,11 +6,12 @@
     <title>ProcureScope | Polish IT procurement</title>
     <meta
       name="description"
-      content="Explore 142 TED publications in Poland and compare tender deadlines by lot."
+      content="Explore Polish IT publications from TED in Poland and compare tender deadlines by lot."
     />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="snapshot.js"></script>
+    <script defer src="insights.js"></script>
     <script defer src="viewer.js"></script>
   </head>
   <body>
@@ -25,10 +26,11 @@
       <section class="hero">
         <svg id="mesh" aria-hidden="true" viewBox="0 0 680 240"></svg>
         <div class="tag">
-          TED archive &nbsp; / &nbsp; CPV 72 &nbsp; / &nbsp; Poland
+          TED &nbsp; / &nbsp; IT services &nbsp; / &nbsp; CPV 72 &nbsp; / &nbsp;
+          Poland
         </div>
         <h1>IT procurement in Poland</h1>
-        <p>1–7 October 2026 &nbsp; · &nbsp; Historical snapshot</p>
+        <p id="period" aria-live="polite">Loading TED publications…</p>
         <div class="stats">
           <div><b id="total"></b>Notices</div>
           <div><b id="buyers"></b>Buyer labels</div>
@@ -36,6 +38,21 @@
           <div><b id="dates"></b>With a date</div>
         </div>
       </section>
+      <div class="views">
+        <div class="tabs" role="group" aria-label="Analysis">
+          <button data-panel="overview" aria-pressed="true">Overview</button>
+          <button data-panel="market" aria-pressed="false">
+            Regions &amp; bids
+          </button>
+          <button data-panel="quality" aria-pressed="false">
+            Data quality
+          </button>
+        </div>
+        <select id="dataset" aria-label="Publication period">
+          <option value="latest">Latest extract</option>
+          <option value="archive">October 2026 archive</option>
+        </select>
+      </div>
       <div class="tools">
         <input
           id="search"
@@ -60,7 +77,7 @@
           >Export CSV
         </button>
       </div>
-      <div class="grid">
+      <div id="overview" class="grid">
         <section>
           <h2>Publication volume</h2>
           <small id="range">Select a day to filter</small>
@@ -81,7 +98,56 @@
           <div id="top"></div>
         </section>
       </div>
+
+      <div id="market" class="pair" hidden>
+        <section>
+          <div class="row">
+            <h2>Place of performance</h2>
+            <button id="clearRegion">All regions</button>
+          </div>
+          <small id="regionNote"></small>
+          <div id="map"></div>
+          <small
+            >Poland · NUTS 2 tile map. Each notice counts once per listed
+            region. Darker tiles indicate more notices. Locations are
+            approximate.</small
+          >
+        </section>
+        <section>
+          <h2>Reported results</h2>
+          <small>Notice values by currency</small>
+          <div id="money"></div>
+          <h2>Tenders received</h2>
+          <small id="sample"></small>
+          <div id="distribution"></div>
+          <small
+            >Each observation is one reported tender count. A notice may have
+            several. These counts do not identify unique bidders.</small
+          >
+        </section>
+      </div>
+      <div id="quality" class="pair" hidden>
+        <section>
+          <h2>Field coverage</h2>
+          <small id="denominator"></small>
+          <div id="meters"></div>
+          <small
+            >Missing fields may be appropriate for the notice type. A zero value
+            counts as present.</small
+          >
+        </section>
+        <section>
+          <h2>Successful extracts</h2>
+          <small id="fresh"></small>
+          <div id="runs"></div>
+          <a
+            href="https://github.com/Mr444-dev/ProcureScope/actions/workflows/refresh.yml"
+            >All runs and failures ↗</a
+          >
+        </section>
+      </div>
       <section id="records">
+        <div id="scope" role="status"></div>
         <div class="row">
           <h2>Notice register</h2>
           <span id="page" aria-live="polite"></span>
@@ -122,10 +188,23 @@
         </p>
         <p>
           The lot rule takes the earliest tender date across lots, falling back
-          to the generic field. The generic field comes from a second response
-          for the same publication IDs. A conflict means the dates differ. A
-          date before publication needs separate review. Check the relevant lot
-          on TED before acting.
+          to the generic field. The October archive compares a separate generic
+          response for the same IDs. The rolling extract reads both fields
+          together. A conflict means the dates differ. A date before publication
+          needs separate review. Check the relevant lot on TED before acting.
+        </p>
+        <p>
+          <a id="raw" href="latest.json">Latest JSON</a> ·
+          <a href="openapi.json">OpenAPI schema</a> ·
+          <a
+            href="https://portfolio.michaelrusinek.workers.dev/api/procurescope/v1/quality"
+            >Quality API ↗</a
+          >
+          ·
+          <a
+            href="https://github.com/Mr444-dev/ProcureScope/blob/main/docs/operations.md"
+            >Methods and recovery ↗</a
+          >
         </p>
         <details>
           <summary>Original query and SHA256</summary>

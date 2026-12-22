@@ -17,4 +17,3 @@ with psycopg.connect(os.environ["CI_DATABASE"]) as conn:
           ('missing','2-2026','b','{}',current_date,null,'["72000000"]'),
           ('invalid','3-2026','c','{}',current_date+3,current_date+2,'["72000000"]')
     """)
-

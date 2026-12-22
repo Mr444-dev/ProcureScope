@@ -21,7 +21,7 @@ let day = 0,
   page = 0,
   rows = [];
 const size = 8;
-const date = (i) => "2026-10-0" + i;
+const date = (i) => (data.days ? data.days[i - 1] : "2026-10-0" + i);
 const tidy = (t) =>
   t
     .toLocaleLowerCase("pl")
@@ -33,9 +33,16 @@ function node(tag, text) {
   n.textContent = text;
   return n;
 }
-for (const type of new Set(snapshot.rows.map((r) => r.kind)))
-  $("type").add(new Option(labels[type] || type, type));
-$("origin").textContent = snapshot.query + " · SHA256 " + snapshot.sha256;
+let data = snapshot;
+function bind() {
+  $("type").length = 1;
+  for (const type of new Set(data.rows.map((r) => r.kind)))
+    $("type").add(new Option(labels[type] || type, type));
+  $("origin").textContent =
+    data.query + " · SHA256 " + (data.hashes || [data.sha256]).join(", ");
+  $("period").textContent = date(1) + " to " + date(7) + " · " + sourceLabel;
+  $("reset").click();
+}
 function show() {
   $("results").replaceChildren();
   if (!rows.length)
@@ -79,6 +86,16 @@ function show() {
         "Generic field: " + (r.generic || "Missing"),
         "Lots with fallback: " + (r.lotFirst || "Missing"),
         "Selected date: " + (r.deadline || "Missing"),
+        ...(data.days
+          ? [
+              "Regions: " + (r.regions.join(", ") || "Unmapped"),
+              "Result: " +
+                (r.amount != null
+                  ? r.amount + " " + (r.currency || "")
+                  : "Not reported"),
+              "Tender counts: " + (r.tenders?.join(", ") || "Not reported"),
+            ]
+          : []),
       ].join("\n");
       $("reason").textContent =
         (r.review ? "Selected date precedes publication. " : "") +
@@ -110,8 +127,8 @@ function show() {
 }
 function render() {
   const q = tidy($("search").value.trim());
-  const candidates = snapshot.rows.map((r) => {
-    const generic = genericDates[r.id] || null;
+  const candidates = data.rows.map((r) => {
+    const generic = data === snapshot ? genericDates[r.id] || null : r.generic;
     const lotFirst = r.deadline || generic;
     const comparison = !lotFirst
       ? "missing"
@@ -139,7 +156,8 @@ function render() {
         ? r.buyer === selectedBuyer
         : tidy([r.id, r.buyer, r.title].join(" ")).includes(q)),
   );
-  rows = all.filter((r) => !day || r.date === date(day));
+  const weekly = all.filter((r) => !region || r.regions?.includes(region));
+  rows = weekly.filter((r) => !day || r.date === date(day));
   rows.sort((a, b) => {
     if ($("order").value === "buyer")
       return a.buyer.localeCompare(b.buyer, "pl");
@@ -152,7 +170,7 @@ function render() {
   $("ring").replaceChildren(node("span", rows.length ? pct + "%" : "N/A"));
   $("ring").style.setProperty("--coverage", pct + "%");
   $("range").textContent = day
-    ? "October " + day + " · Tap again to clear"
+    ? date(day) + " · Tap again to clear"
     : "Select a day to filter";
   $("conflicts").disabled = !rows.some((r) => r.comparison === "changed");
   $("delta").textContent =
@@ -172,13 +190,13 @@ function render() {
   ).length;
   const counts = Array.from(
     { length: 7 },
-    (_, i) => all.filter((r) => r.date === date(i + 1)).length,
+    (_, i) => weekly.filter((r) => r.date === date(i + 1)).length,
   );
   $("week").replaceChildren();
   counts.forEach((v, i) => {
     const b = node("button", "");
     b.setAttribute("aria-pressed", String(day === i + 1));
-    b.setAttribute("aria-label", i + 1 + " October, " + v + " notices");
+    b.setAttribute("aria-label", date(i + 1) + ", " + v + " notices");
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     const rect = document.createElementNS(svg.namespaceURI, "rect");
     const h = (100 * v) / Math.max(...counts, 1);
@@ -193,7 +211,13 @@ function render() {
       svg,
       node(
         "span",
-        ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"][i] + " " + (i + 1),
+        new Date(date(i + 1))
+          .toLocaleDateString("en-GB", {
+            weekday: "short",
+            day: "numeric",
+            timeZone: "UTC",
+          })
+          .replace(",", ""),
       ),
     );
     b.onclick = () => {
@@ -223,6 +247,11 @@ function render() {
     };
     $("top").append(b);
   }
+  insights(
+    all.filter((r) => !day || r.date === date(day)),
+    rows,
+    data,
+  );
   page = 0;
   show();
 }
@@ -250,6 +279,7 @@ $("search").oninput = () => {
   render();
 };
 $("reset").onclick = () => {
+  region = "";
   selectedBuyer = null;
   $("search").value = $("type").value = "";
   $("review").checked = false;
@@ -279,6 +309,10 @@ $("export").onclick = () => {
     "deadline",
     "comparison",
     "review",
+    "regions",
+    "amount",
+    "currency",
+    "tenders",
   ];
   const quote = (x) =>
     '"' +
@@ -294,8 +328,8 @@ $("export").onclick = () => {
   a.href = URL.createObjectURL(
     new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
   );
-  a.download = "procurescope-october.csv";
+  a.download = "procurescope-" + date(7) + ".csv";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-render();
+start();

@@ -18,6 +18,11 @@ def snapshot():
     return json.loads(OUTPUT.read_text(encoding="utf8"))
 
 
+@app.get("/v1/snapshot")
+def full_extract():
+    return snapshot()
+
+
 @app.get("/v1/quality")
 def coverage():
     return {k: v for k, v in snapshot().items() if k != "rows"}

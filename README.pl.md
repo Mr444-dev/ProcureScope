@@ -1,12 +1,22 @@
 # ProcureScope
 
+[Demo](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) · [Film](docs/regions.mp4) · [Widok mobilny](docs/mobile-regions.mp4) · [Dokumentacja API i obsługi awarii](docs/operations.md)
+
+## Ile razy wpłynęła tylko jedna oferta?
+
+W dniach 16–22 grudnia 2026 r. w 43 publikacjach znalazło się 77 informacji o liczbie ofert. W 44 przypadkach odnotowano jedną ofertę. Porównałem wyniki wyszukiwarki z [dokumentami XML wszystkich 43 publikacji](docs/tenders-20261222.csv). Liczby zgadzały się w każdym przypadku.
+
+W zakładce **Regions & bids** wybierz region realizacji zamówienia. **Data quality** pokazuje, ile publikacji zawiera dane o wartości i liczbie ofert. Kilka regionów może wskazywać tę samą publikację, dlatego nie należy dodawać ich wyników.
+
+![Mapa regionów i liczba ofert](docs/regions.jpg)
+
 ## Skąd wzięło się 87 dodatkowych terminów?
 
 W polu ogólnym TED termin miały tylko 4 ze 142 publikacji. Po uwzględnieniu części zamówień liczba ta wzrosła do 91. We wszystkich czterech przypadkach wspólnych daty się różniły.
 
 [Film z komputera](docs/explorer.mp4) · [Widok mobilny](docs/mobile.mp4)
 
-Otwórz lokalnie `demo/index.html`. Wybierz **Inspect conflicting dates**, a potem **Inspect** przy wybranym ogłoszeniu. Eksport CSV zachowuje obie daty.
+Wybierz **October 2026 archive** w demie. Możesz też otworzyć lokalnie `demo/index.html`. Wybierz **Inspect conflicting dates**, a potem **Inspect** przy wybranym ogłoszeniu. Eksport CSV zachowuje obie daty.
 
 ![Widok analizy terminów](docs/interactive-preview.jpg)
 
@@ -144,7 +154,7 @@ Kontrole danych dbt są opisane przy modelach; uruchamia je dbt build.
 - Połączenie zamawiających po nazwie nie jest tożsamością prawną. Raporty grupują
   po nazwie i kraju wyłącznie dla wygody.
 
-Szczegóły: docs/ARCHITECTURE.md, docs/DATA_DICTIONARY.md i docs/OPERATIONS.md.
+Szczegóły: docs/ARCHITECTURE.md, docs/DATA_DICTIONARY.md i docs/operations.pl.md.
 
 ## Źródła i atrybucja
 

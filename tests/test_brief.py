@@ -4,7 +4,7 @@ from unittest import TestCase
 from fastapi.testclient import TestClient
 
 from procurescope.api import app, snapshot
-from procurescope.brief import collect, quality
+from procurescope.brief import collect, extract, quality
 from procurescope.ted import SearchPage
 
 
@@ -34,6 +34,20 @@ class Window(TestCase):
         self.records.append(item)
         with self.assertRaises(ValueError):
             collect(self, end)
+
+    def test_bad_values_and_currency(self):
+        item = {"publication-number": "1-2026", "publication-date": "2026-12-22"}
+        for bad in [
+            {"result-value-notice": "NaN"},
+            {"result-value-cur-notice": "PL"},
+            {"received-submissions-type-code": ["tenders"]},
+            {
+                "received-submissions-type-code": ["tenders"],
+                "received-submissions-type-val": ["-1"],
+            },
+        ]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                extract(item | bad)
 
     def test_snapshot_and_api(self):
         client = TestClient(app)

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import tempfile
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -40,12 +41,19 @@ def extract(n):
     places = {s[:4] for s in n.get("place-of-performance", [])}
     amount = n.get("result-value-notice")
     currency = n.get("result-value-cur-notice")
-    if amount is not None and not Decimal(str(amount)).is_finite():
-        raise ValueError("Nonfinite award")
+    if amount is not None:
+        value = Decimal(str(amount))
+        if not value.is_finite() or abs(value) > 10**20:
+            raise ValueError("Out-of-range award")
+        amount = format(value, "f")
+    if currency is not None and not re.fullmatch("[A-Z]{3}", currency):
+        raise ValueError("Invalid currency code")
     codes = n.get("received-submissions-type-code", [])
     values = n.get("received-submissions-type-val", [])
+    if len(codes) != len(values):
+        raise ValueError("Unpaired submission statistics")
     bids = None
-    if len(codes) == len(values):
+    if codes:
         bids = [int(v) for k, v in zip(codes, values, strict=True) if k == "tenders"]
         if any(v < 0 for v in bids):
             raise ValueError("Negative tender count")
@@ -121,9 +129,14 @@ def refresh(path=OUTPUT):
     history = json.loads(path.read_text(encoding="utf8"))["history"] if path.exists() else []
     entry = dict(at=data["fetched"], **data["quality"])
     data["history"] = [entry, *history[:13]]
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    tmp.replace(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        tmp = Path(handle.name)
+    try:
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+        tmp.chmod(0o644)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(entry)
 
 

@@ -1,16 +1,35 @@
 # ProcureScope
 
-## Why did 87 deadline dates go missing?
+**Where did public buyers report just one tender for IT services in Poland?**
 
-The generic TED field supplied dates for just **4 of 142 notices**. Reading individual lots first raised that figure to **91**. All four original dates disagreed with the lot results. An analyst can now trace each discrepancy back to the publication.
+[Explore the data](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) · [Desktop film](docs/regions.mp4) · [Mobile film](docs/mobile-regions.mp4) · [Quality API](https://portfolio.michaelrusinek.workers.dev/api/procurescope/v1/quality) · [Runbook](docs/operations.md) · [Polski](README.pl.md)
 
-[Desktop walkthrough · 22 s](docs/explorer.mp4) · [Mobile walkthrough · 16 s](docs/mobile.mp4) · [Explorer files](demo/)
+![ProcureScope showing a seven day map of Polish IT publications and tender counts](docs/regions.jpg)
 
-Open `demo/index.html` directly in a browser. Select **Inspect conflicting dates**, open a notice, then switch the deadline rule and export the selection. The CSV keeps both dates for review.
+## A finding worth checking
 
-![The ProcureScope explorer showing 142 TED notices by publication day and buyer](docs/interactive-preview.jpg)
+In the [16–22 December 2026 extract](https://github.com/Mr444-dev/ProcureScope/blob/db7b263/demo/latest.json), **44 of 77 reported tender counts were one**. Those observations came from 43 publications. Dividing 44 by all 149 notices would answer the wrong question. Contract announcements often have no results yet, and a single award notice can contain several results.
 
-**[Explore 142 notices](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/)** · [Case study](https://portfolio.michaelrusinek.workers.dev/work/procurescope/) · [Browser source](demo/)
+I checked the search response against the original eForms XML for all 43 publications with tender counts. **43 matched**, including repeated counts within individual notices. [Review the comparisons](docs/tenders-20261222.csv) or [repeat the audit](docs/operations.md#reproduce-the-december-audit).
+
+**Try it.** Open **Regions & bids** and select the Warsaw capital region (PL91). Inspect a publication, then open **Data quality** to see how many selected rows actually report results. Export the selection to CSV. The live window moves every weekday, so your counts may differ.
+
+| Question | Evidence |
+| --- | --- |
+| Was the extract complete? | [Pagination and integrity checks](src/procurescope/brief.py) · [Refresh runs](https://github.com/Mr444-dev/ProcureScope/actions/workflows/refresh.yml) |
+| Can I use the data outside the UI? | [OpenAPI](demo/openapi.json) · [Example response](https://portfolio.michaelrusinek.workers.dev/api/procurescope/v1/notices?region=PL91&limit=3) · [FastAPI source](src/procurescope/api.py) |
+| What if TED stops responding? | [Recovery procedure](docs/operations.md#operations-and-failure-drills) · [Browser checks](tests/browser_smoke.py) |
+| Which deadlines make it into the report? | [dbt contract](dbt/tests/deadline_contract.sql) · [PostgreSQL CI](.github/workflows/ci.yml) |
+
+<details><summary>Field coverage and extraction history</summary>
+
+![Field coverage for the December extract](docs/quality.jpg)
+
+</details>
+
+## October archive · Why did the generic field miss 87 dates?
+
+Select **October 2026 archive** to reproduce the following analysis. [Desktop walkthrough](docs/explorer.mp4) · [Mobile walkthrough](docs/mobile.mp4)
 
 **Snapshot.** The public Search API returned 142 notices matching CPV 72 and a place of performance including Poland from 1 to 7 October 2026. A notice is a publication. Several publications can concern one procurement. Buyer counts use distinct normalized labels.
 
@@ -30,7 +49,7 @@ The same SQL ran on Databricks Serverless and local SQLite. The two fields cover
 
 ## Inspect a disagreement
 
-Select **Conflicting dates** in the [explorer](demo/) or Streamlit. All four publications with a generic date also have a different tender date. For [686273-2026](https://ted.europa.eu/en/notice/-/detail/686273-2026), the notice appeared on 6 October. The generic field says 10 July and the earliest tender date says 14 October. Switch the rule and enable **Before publication** to see how that changes the review queue. Check the relevant lot in TED before acting.
+Select **Conflicting dates** in the [October explorer](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) or Streamlit. All four publications with a generic date also have a different tender date. For [686273-2026](https://ted.europa.eu/en/notice/-/detail/686273-2026), the notice appeared on 6 October. The generic field says 10 July and the earliest tender date says 14 October. Switch the rule and enable **Before publication** to see how that changes the review queue. Check the relevant lot in TED before acting.
 
 The 87 additional dates measure coverage. They do not establish that a tender is still accepting bids. The normalizer reads fields in declared priority order, skips unusable dates and keeps the earliest valid day within the first usable field. The dbt fact retains questionable rows with a `deadline_quality` label. The upcoming report requires a known publication day on or before the deadline. The explorer CSV preserves both candidates, the comparison and the review flag.
 
@@ -52,7 +71,7 @@ The static explorer uses the same Python normalizer directly on a single complet
 
 See [Streamlit deployment notes](streamlit/README.md) to run or publish the interactive dashboard. The entrypoint is `streamlit/streamlit_app.py`.
 
-## Rebuild the explorer
+## Rebuild the October archive
 
 Use Python 3.11 or newer with `requests` installed. Run `python scripts/export_explorer.py` from the repository root. To work offline, pass `--archive path/to/response.json` with a saved response for the same query. The exporter rejects incomplete pages and duplicate publication numbers. A fresh response may differ from the original capture. The fingerprint identifies the raw response, including API metadata.
 
