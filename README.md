@@ -71,6 +71,10 @@ The static explorer uses the same Python normalizer directly on a single complet
 
 See [Streamlit deployment notes](streamlit/README.md) to run or publish the interactive dashboard. The entrypoint is `streamlit/streamlit_app.py`.
 
+## Take the demo offline
+
+Run `python scripts/offline.py ProcureScope.html` in a checkout. The command creates one HTML file with the rolling extract as it exists locally and the October archive. It needs no server, accounts or network for filtering and export. Opening an original TED notice still requires a connection.
+
 ## Rebuild the October archive
 
 Use Python 3.11 or newer with `requests` installed. Run `python scripts/export_explorer.py` from the repository root. To work offline, pass `--archive path/to/response.json` with a saved response for the same query. The exporter rejects incomplete pages and duplicate publication numbers. A fresh response may differ from the original capture. The fingerprint identifies the raw response, including API metadata.
