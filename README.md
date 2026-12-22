@@ -1,6 +1,12 @@
 # ProcureScope
 
-Which public buyers published IT notices in Poland? Start with a week of European TED records, select a day and open an individual notice on TED. Download the filtered rows as CSV to investigate further.
+## Why did 87 deadline dates go missing?
+
+The generic TED field supplied dates for just **4 of 142 notices**. Reading individual lots first raised that figure to **91**. All four original dates disagreed with the lot results. An analyst can now trace each discrepancy back to the publication.
+
+[Desktop walkthrough · 22 s](docs/explorer.mp4) · [Mobile walkthrough · 16 s](docs/mobile.mp4) · [Explorer files](demo/)
+
+Open `demo/index.html` directly in a browser. Select **Inspect conflicting dates**, open a notice, then switch the deadline rule and export the selection. The CSV keeps both dates for review.
 
 ![The ProcureScope explorer showing 142 TED notices by publication day and buyer](docs/interactive-preview.jpg)
 

@@ -1,5 +1,15 @@
 # ProcureScope
 
+## Skąd wzięło się 87 dodatkowych terminów?
+
+W polu ogólnym TED termin miały tylko 4 ze 142 publikacji. Po uwzględnieniu części zamówień liczba ta wzrosła do 91. We wszystkich czterech przypadkach wspólnych daty się różniły.
+
+[Film z komputera](docs/explorer.mp4) · [Widok mobilny](docs/mobile.mp4)
+
+Otwórz lokalnie `demo/index.html`. Wybierz **Inspect conflicting dates**, a potem **Inspect** przy wybranym ogłoszeniu. Eksport CSV zachowuje obie daty.
+
+![Widok analizy terminów](docs/interactive-preview.jpg)
+
 ![ProcureScope architecture snapshot: TED Search API, Python ingestion, MinIO Bronze, PostgreSQL, dbt and Metabase query layer. Generated from repository documentation; no live procurement counts or dashboard are shown.](docs/screenshots/procurescope-analytics-showcase.png)
 
 **Hurtownia danych o publicznych przetargach IT z miejscem realizacji w Polsce.**
