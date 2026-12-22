@@ -60,3 +60,21 @@ jobs:
       - run: pip install 'playwright>=1.50,<2'
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
+
+  scheduler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose --profile manual config --quiet
+      - run: docker build -t procurescope-ci .
+      - name: Parse DAG and verify dbt connectivity inside the scheduler image
+        run: |
+          docker compose up -d --wait postgres
+          docker run --rm --network procurescope_default --env-file .env \
+            -e AIRFLOW__CORE__LOAD_EXAMPLES=false -e DBT_HOST=postgres \
+            --entrypoint bash procurescope-ci -ec '
+              export DBT_PASSWORD="$POSTGRES_PASSWORD"
+              python -c "from airflow.models import DagBag; bag=DagBag(include_examples=False); assert not bag.import_errors, bag.import_errors; assert len(bag.dags[\"procurescope_daily\"].tasks)==2"
+              dbt debug --project-dir dbt --profiles-dir dbt
+            '

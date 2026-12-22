@@ -19,7 +19,8 @@ def load(records, today):
     db.start_run(run, "integration fixture", today, today)
     rows = [normalize_notice(record) for record in records]
     db.upsert_notices(rows, run)
-    db.finish_run(run, "succeeded", 1, len(rows), len(rows), 0)
+    db.reject_records(run, 1, [("missing id", {"title": "bad record"})])
+    db.finish_run(run, "succeeded", 1, len(rows) + 1, len(rows), 1)
 
 
 def state(conn):
@@ -63,3 +64,4 @@ with psycopg.connect(dsn, autocommit=True) as conn:
         conn.execute("select count(*) from ingestion_runs where status='succeeded'").fetchone()[0]
         == 3
     )
+    assert conn.execute("select count(*) from rejected_records").fetchone()[0] == 3

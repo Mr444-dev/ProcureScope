@@ -162,8 +162,8 @@ class Database:
             )
             for notice in notices
         ]
-        with psycopg.connect(self.database_url) as connection:
-            connection.executemany(UPSERT_NOTICE_SQL, values)
+        with psycopg.connect(self.database_url) as connection, connection.cursor() as cursor:
+            cursor.executemany(UPSERT_NOTICE_SQL, values)
 
     def reject_records(
         self,
@@ -177,8 +177,8 @@ class Database:
             (run_id, page_number, reason[:2000], Jsonb(record))
             for reason, record in records
         ]
-        with psycopg.connect(self.database_url) as connection:
-            connection.executemany(
+        with psycopg.connect(self.database_url) as connection, connection.cursor() as cursor:
+            cursor.executemany(
                 """
                 INSERT INTO rejected_records (run_id, page_number, reason, source_payload)
                 VALUES (%s, %s, %s, %s)
@@ -216,3 +216,4 @@ class Database:
                     run_id,
                 ),
             )
+
