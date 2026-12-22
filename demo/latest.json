@@ -11,9 +11,9 @@
  ],
  "query": "publication-date = (20261216 <> 20261222) AND classification-cpv = 72* AND place-of-performance IN (POL)",
  "hashes": [
-  "d042954825e8cec61bbb38ee40ef6ed8424245f9bda9b5b1a3f2c1fe68654151"
+  "2a11f4f36e9f699c56e996d2b5699f1c54dff49bd1669e3bba45b31f742d3d3e"
  ],
- "fetched": "2026-12-22T22:32:44+00:00",
+ "fetched": "2026-12-22T22:35:45+00:00",
  "quality": {
   "notices": 149,
   "mapped": 146,
@@ -2380,6 +2380,15 @@
   }
  ],
  "history": [
+  {
+   "at": "2026-12-22T22:35:45+00:00",
+   "notices": 149,
+   "mapped": 146,
+   "dated": 94,
+   "conflicts": 3,
+   "awards": 42,
+   "bids": 43
+  },
   {
    "at": "2026-12-22T22:32:44+00:00",
    "notices": 149,
