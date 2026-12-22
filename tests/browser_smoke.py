@@ -28,7 +28,7 @@ with sync_playwright() as pw:
             )
         page.set_default_timeout(12000)
         page.goto(url)
-        page.wait_for_function("document.querySelector('#total').textContent.length > 0")
+        page.locator("#total:not(:empty)").wait_for()
         if local:
             data = json.loads(source.read_text(encoding="utf8"))
         else:
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     offline.route("**/api/procurescope/v1/snapshot", lambda route: route.abort())
     offline.route("https://raw.githubusercontent.com/**", lambda route: route.abort())
     offline.goto(url)
-    offline.wait_for_function("document.querySelector('#total').textContent.length > 0")
+    offline.locator("#total:not(:empty)").wait_for()
     label = offline.inner_text("#period")
     if local:
         assert "Latest extract unavailable" in label
