@@ -1,12 +1,29 @@
 # ProcureScope
 
-**Where did public buyers report just one tender for IT services in Poland?**
+**Python · PostgreSQL · dbt · Airflow**
 
-[Explore the data](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) · [Desktop film](docs/regions.mp4) · [Mobile film](docs/mobile-regions.mp4) · [Quality API](https://portfolio.michaelrusinek.workers.dev/api/procurescope/v1/quality) · [Runbook](docs/operations.md) · [Polski](README.pl.md)
+**Where did a public buyer receive only one tender?** I compared search results for Polish IT procurement with the original TED notices, preserving each reported count even when several belonged to one publication.
 
-![ProcureScope showing a seven day map of Polish IT publications and tender counts](docs/regions.jpg)
+[**Explore the dashboard ↗**](https://portfolio.michaelrusinek.workers.dev/demos/procurescope/) · [**Watch 30 s · Data review**](https://portfolio.michaelrusinek.workers.dev/media/procurescope.mp4) · [Case study](https://portfolio.michaelrusinek.workers.dev/work/procurescope/) · [Architecture](#from-public-records-to-a-report) · [Raw data](docs/tenders-20261222.csv)
 
-## A finding worth checking
+[![Regional breakdown of Polish IT awards and the notice register](docs/regions.jpg)](https://portfolio.michaelrusinek.workers.dev/media/procurescope.mp4)
+
+## How it works
+
+<a href="docs/tenders-20261222.csv">
+  <picture>
+    <source media="(max-width: 700px)" srcset="docs/overview/mobile.svg">
+    <img width="100%" src="docs/overview/overview.svg" alt="TED search to eForms XML to Report. Tenders reported. 16 to 22 Dec 2026 · 77 counts. One 44, Other 33.">
+  </picture>
+</a>
+
+**44 of 77 counts were one.** All 43 source publications with counts matched their XML records. A publication can contain multiple results, so the chart counts observations. It cannot establish why a buyer received one tender. The dashboard refreshes independently of this dated extract.
+
+**Read the code** · [TED client](src/procurescope/ted.py) → [XML reconciliation](scripts/reconcile_tenders.py) → [Quality API contract](demo/openapi.json)
+
+[Regional film](docs/regions.mp4) · [Mobile film](docs/mobile-regions.mp4) · [Quality API](https://portfolio.michaelrusinek.workers.dev/api/procurescope/v1/quality) · [Runbook](docs/operations.md) · [Polski](README.pl.md)
+
+## Audit the December extract
 
 In the [16–22 December 2026 extract](https://github.com/Mr444-dev/ProcureScope/blob/db7b263/demo/latest.json), **44 of 77 reported tender counts were one**. Those observations came from 43 publications. Dividing 44 by all 149 notices would answer the wrong question. Contract announcements often have no results yet, and a single award notice can contain several results.
 
@@ -54,6 +71,21 @@ Select **Conflicting dates** in the [October explorer](https://portfolio.michael
 The 87 additional dates measure coverage. They do not establish that a tender is still accepting bids. The normalizer reads fields in declared priority order, skips unusable dates and keeps the earliest valid day within the first usable field. The dbt fact retains questionable rows with a `deadline_quality` label. The upcoming report requires a known publication day on or before the deadline. The explorer CSV preserves both candidates, the comparison and the review flag.
 
 ## From public records to a report
+
+```mermaid
+flowchart TD
+    TED[TED Search API] --> Archive[Raw response and digest]
+    Archive --> Normalize[Normalize fields and keys]
+    Normalize --> DB[PostgreSQL]
+    DB --> Models[dbt reporting tables]
+    Models --> SQL[Metabase queries]
+    TED --> Page[Single page extract]
+    Page --> Snapshot[Same normalization rules]
+    Snapshot --> Browser[Static dashboard]
+    Snapshot --> Audit[Compare tender counts]
+    XML[Original eForms XML] --> Audit
+```
+
 
 | Stage | Responsibility | Inspect |
 | --- | --- | --- |
