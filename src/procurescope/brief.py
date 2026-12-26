@@ -54,9 +54,13 @@ def extract(n):
         raise ValueError("Unpaired submission statistics")
     bids = None
     if codes:
-        bids = [int(v) for k, v in zip(codes, values, strict=True) if k == "tenders"]
-        if any(v < 0 for v in bids):
-            raise ValueError("Negative tender count")
+        bids = []
+        for key, raw in zip(codes, values, strict=True):
+            if key != "tenders":
+                continue
+            if not re.fullmatch(r"[0-9]+", str(raw)):
+                raise ValueError("Expected a nonnegative integer tender count")
+            bids.append(int(raw))
     return dict(
         id=code,
         date=date.fromisoformat(n["publication-date"][:10]).isoformat(),

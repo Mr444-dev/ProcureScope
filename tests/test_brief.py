@@ -37,6 +37,15 @@ class Window(TestCase):
 
     def test_bad_values_and_currency(self):
         item = {"publication-number": "1-2026", "publication-date": "2026-12-22"}
+        for value in (True, 1.5, -0.5, None, "1e2"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                extract(
+                    item
+                    | {
+                        "received-submissions-type-code": ["tenders"],
+                        "received-submissions-type-val": [value],
+                    }
+                )
         for bad in [
             {"result-value-notice": "NaN"},
             {"result-value-cur-notice": "PL"},
