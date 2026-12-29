@@ -1,507 +1,28 @@
 {
  "schema": 1,
  "days": [
-  "2026-12-22",
   "2026-12-23",
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
- "query": "publication-date = (20261222 <> 20261228) AND classification-cpv = 72* AND place-of-performance IN (POL)",
+ "query": "publication-date = (20261223 <> 20261229) AND classification-cpv = 72* AND place-of-performance IN (POL)",
  "hashes": [
-  "ba873ff2e3ae9987b982a950bd4d323cbccaf53ca2cdbc97da73a8909d29cff4"
+  "1ab977e405378747356b8bb60764892a9f3718d7d058d666f6d845f04ec4bc64"
  ],
- "fetched": "2026-12-28T22:34:22+00:00",
+ "fetched": "2026-12-29T20:02:42+00:00",
  "quality": {
-  "notices": 101,
-  "mapped": 98,
-  "dated": 60,
+  "notices": 99,
+  "mapped": 95,
+  "dated": 56,
   "conflicts": 2,
-  "awards": 31,
-  "bids": 30
+  "awards": 35,
+  "bids": 31
  },
  "rows": [
-  {
-   "id": "889976-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i wsparcia systemów – Świadczenie usługi III linii wsparcia i rozwoju Systemu SOFTLAB ERP",
-   "buyer": "Centrum Informatyki Resortu Finansów",
-   "kind": "cn-standard",
-   "regions": [
-    "PL92"
-   ],
-   "deadline": "2026-12-30",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "890039-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i napraw oprogramowania – Świadczenie usług serwisowych dla systemów informatycznych HIS (Eskulap) i ERP (Impuls EVO) na potrzeby Powiatowego Centrum Medycznego w Grójcu Sp. z o.o.",
-   "buyer": "POWIATOWE CENTRUM MEDYCZNE W GRÓJCU SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
-   "kind": "cn-standard",
-   "regions": [
-    "PL92"
-   ],
-   "deadline": "2026-12-30",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "890228-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi programowania oprogramowania aplikacyjnego – Zakup usług opracowania i wdrożenia e-usług” realizowany w ramach projektu „Rozwój i rozbudowa e-usług oraz wzmocnienie cyberbezpieczeństwa” współfinansowanego ze środków Europejskiego Funduszu Rozwoju Regionalnego w ramach Programu Fundusze Europejskie dla Lubelskiego 2021-2027",
-   "buyer": "Gmina Lublin",
-   "kind": "cn-standard",
-   "regions": [
-    "PL81"
-   ],
-   "deadline": "2027-01-05",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "890575-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Nowoczesny e-urząd w Gminie Grębów",
-   "buyer": "Gmina Grębów",
-   "kind": "can-standard",
-   "regions": [
-    "PL82"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": "3559465",
-   "currency": "PLN",
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "890635-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Świadczenie usługi wsparcia technicznego w zakresie obsługi zgłoszeń serwisowych przekazanych w systemie zgłoszeń obsługi konferencji oraz telekonferencji prowadzonych przez MI, obsługi serwisowej telefonów IP oraz 900 godzin dodatkowego wsparcia informatycznego.",
-   "buyer": "Ministerstwo Infrastruktury",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-18",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "890862-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i wsparcia systemów – Serwis oprogramowania",
-   "buyer": "Górnośląskie Centrum Medyczne im. prof. Leszka Gieca Śląskiego Uniwersytetu Medycznego w Katowicach",
-   "kind": "cn-standard",
-   "regions": [
-    "PL22"
-   ],
-   "deadline": "2027-01-25",
-   "generic": "2027-01-04",
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891037-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi wdrażania oprogramowania – Dostawa, wdrożenie i utrzymanie systemu ERP wraz z dostosowaniem do potrzeb Zamawiającego, przeprowadzeniem szkoleń oraz świadczeniem usług serwisowych",
-   "buyer": "Miejskie Przedsiębiorstwo Oczyszczania w m. st. Warszawie sp. z o.o.",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-25",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891295-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Urządzenia sieciowe – Zakup i dostawa urządzeń Firewall wraz z usługą serwisu",
-   "buyer": "Zakład Ubezpieczeń Społecznych",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-28",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891419-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie oprogramowania – Zakup usług subskrypcji oraz serwisu pogwarancyjnego dla urządzeń Palo Alto",
-   "buyer": "Narodowy Fundusz Zdrowia Centrala",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2026-12-31",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891733-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Platformy komputerowe – Zakup macierzy zapasowej, zakup zapasowego urządzenia do backapu, zakup serwerów SQL",
-   "buyer": "Miejskie Przedsiębiorstwo Oczyszczania w m. st. Warszawie sp. z o.o.",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-26",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891824-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi rekreacyjne, kulturalne i sportowe – Usługa dostępu do systemu kafeteryjnego dla pracowników MF - dostęp przez platformę cyfrową",
-   "buyer": "Ministerstwo Finansów",
-   "kind": "cn-social",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-11",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "891966-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i napraw oprogramowania – Świadczenie obsługi serwisowej i prac rozwojowych systemu ERP TRIVA w Muzeum Narodowym w Krakowie",
-   "buyer": "Muzeum Narodowe w Krakowie",
-   "kind": "cn-standard",
-   "regions": [
-    "PL21"
-   ],
-   "deadline": "2027-01-12",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "892046-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie wsparcia technicznego – Wsparcie dla zestawu narzędzi UB Partner XBRL Toolkit",
-   "buyer": "Urząd Komisji Nadzoru Finansowego",
-   "kind": "can-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": "2272600",
-   "currency": "PLN",
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "892072-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Karta miejska w telefonie w ramach zadania „Rozwój infrastruktury mobilności miejskiej na terenie Obszaru Funkcjonalnego Radomia – Etap I”",
-   "buyer": "Miejski Zarząd Dróg i Komunikacji w Radomiu",
-   "kind": "cn-standard",
-   "regions": [
-    "PL92"
-   ],
-   "deadline": "2027-02-05",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "892088-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i napraw oprogramowania – Utrzymanie i konserwacja sterowników obiektowych firmy Mikronika wykorzystywanych przez ENEA Operator w latach 2026-2029",
-   "buyer": "Enea Operator sp. z o.o.",
-   "kind": "can-standard",
-   "regions": [
-    "PL41"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": "1829835",
-   "currency": "PLN",
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "892177-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Przedłużenie wsparcia technicznego producenta i serwisu utrzymaniowego infrastruktury Dell VxRail oraz przełączników Dell PowerSwitch S5248F-ON",
-   "buyer": "Sąd Apelacyjny w Łodzi",
-   "kind": "can-standard",
-   "regions": [
-    "PL71"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": "1254000",
-   "currency": "PLN",
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "892270-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Dostawa licencji na korzystanie z Bazy Wiedzy i jej zawartości wraz z zapewnieniem dostępu do Systemu oraz zapewnieniem świadczeń Gwarancyjno-Serwisowych",
-   "buyer": "Centrum e-Zdrowia",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-12",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "892451-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Opracowanie i wdrożenie zmian w Systemie ROLMApp oraz opracowanie i wdrożenie Platformy pn. Branżowa Baza Wsparcia Rolnictwa",
-   "buyer": "Województwo Mazowieckie",
-   "kind": "can-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": [
-    3
-   ]
-  },
-  {
-   "id": "892585-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie wsparcia technicznego – Odnowienie usługi wsparcia dla systemu Darktrace dla identyfikacji anomalii związanych z cyberzagrożeniami",
-   "buyer": "Narodowy Bank Polski",
-   "kind": "can-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": "4492000",
-   "currency": "PLN",
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "892694-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi programowania pakietów oprogramowania – Zaprojektowanie, wytworzenie, konfiguracja, wdrożenie i uruchomienie systemu informatycznego dla Regionalnego Centrum Medycyny Cyfrowej wraz z przeszkoleniem użytkowników i utrzymaniem systemu",
-   "buyer": "Narodowy Instytut Geriatrii, Reumatologii i Rehabilitacji im. prof. dr hab. med. Eleonory Reicher",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-22",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "892751-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie wsparcia technicznego – Usługa wsparcia technicznego i serwisu dla sal rozpraw, wyposażonych w sprzęt do cyfrowej rejestracji przebiegu rozpraw sądowych dostarczony do sądów od 2014 r., obecnie nieobjętych usługą wsparcia lub takich, w których usługa taka wygaśnie w trakcie realizacji zamówienia",
-   "buyer": "Sąd Apelacyjny we Wrocławiu",
-   "kind": "cn-standard",
-   "regions": [
-    "PL51"
-   ],
-   "deadline": "2027-01-18",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "892820-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – System klasy ERP, obejmujący obsługę kadrową, płacową, finansowo-księgową i zarządzanie oświatą w placówkach Gminy Wrocław",
-   "buyer": "Centrum Usług Informatycznych we Wrocławiu",
-   "kind": "can-standard",
-   "regions": [
-    "PL51"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": [
-    1
-   ]
-  },
-  {
-   "id": "892963-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Dostawa licencji do aplikacji typu Interpreter wyników badań laboratoryjnych",
-   "buyer": "Centrum e-Zdrowia",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-18",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "893154-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Zawarcie Umowy Ramowej na zapewnienie personelu informatycznego na świadczenie usług związanych z rozwojem, budową, wdrażaniem lub utrzymywaniem systemów informatycznych.",
-   "buyer": "Narodowy Fundusz Ochrony Środowiska i Gospodarki Wodnej",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-02-01",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "893378-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi nadzoru budowlanego – „Świadczenie usługi nadzoru inwestorskiego przy realizacji przedsięwzięcia pn. Działania inwestycyjne w zakresie budowy infrastruktury Klastra Energii Energia Południa”",
-   "buyer": "GMINA GNOJNIK · Gmina Borzęcin · Gmina Czchów · Gmina Dębno · Gmina Iwkowa · Gmina Szczurowa",
-   "kind": "can-standard",
-   "regions": [
-    "PL21"
-   ],
-   "deadline": null,
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "893380-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie oprogramowania – Świadczenie usług opieki serwisowej oraz dostępu do nowych wersji programów komputerowych umożliwiających bieżącą eksploatację szpitalnych systemów informatycznych wraz z monitoringiem infrastruktury i usługą SOC na potrzeby Wojewódzkiego Szpitala Zespolonego im. dr. Romana Ostrzyckiego w Koninie",
-   "buyer": "Wojewódzki Szpital Zespolony im. dr. Romana Ostrzyckiego w Koninie",
-   "kind": "cn-standard",
-   "regions": [
-    "PL41"
-   ],
-   "deadline": "2026-12-30",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "893538-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Urządzenia sieciowe – Dostawa oraz wdrożenie wysokodostępnej bramki wirtualnej sieci prywatnej (VPN)",
-   "buyer": "Centrum e-Zdrowia",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-05",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "893972-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi przesyłu danych – Zakup usługi zestawienia i utrzymania łączy do sieci Internet dla ZUS",
-   "buyer": "Zakład Ubezpieczeń Społecznych",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-08",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "894070-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie projektowania stron WWW – UTRZYMANIE, ROZWÓJ, OPIEKA UTRZYMANIOWO-SERWISOWA I HOSTING PORTALU INTERNETOWEGO DLA KLIENTÓW URZĘDU DOZORU TECHNICZNEGO",
-   "buyer": "Urząd Dozoru Technicznego",
-   "kind": "cn-standard",
-   "regions": [
-    "PL91"
-   ],
-   "deadline": "2027-01-07",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "894189-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Sprzęt wystawowy – przetarg nieograniczony",
-   "buyer": "\"EC1 Łódź - Miasto Kultury\" w Łodzi",
-   "kind": "cn-standard",
-   "regions": [
-    "PL71"
-   ],
-   "deadline": "2027-02-05",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
-  {
-   "id": "894359-2026",
-   "date": "2026-12-22",
-   "title": "Polska – Usługi w zakresie konserwacji i wsparcia systemów – Usługa asysty technicznej serwisów internetowych Urzędu Marszałkowskiego Województwa Śląskiego wraz z ich rozbudową i modyfikacją (w tym CMS) oraz utworzeniem nowych serwisów internetowych.",
-   "buyer": "Województwo Śląskie",
-   "kind": "cn-standard",
-   "regions": [
-    "PL22"
-   ],
-   "deadline": "2026-12-30",
-   "generic": null,
-   "amount": null,
-   "currency": null,
-   "tenders": null
-  },
   {
    "id": "894497-2026",
    "date": "2026-12-23",
@@ -1609,9 +1130,473 @@
    "amount": null,
    "currency": null,
    "tenders": null
+  },
+  {
+   "id": "904866-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi w zakresie konserwacji i napraw oprogramowania – Zakup usługi wsparcia technicznego i serwisu oprogramowania ArcGIS.",
+   "buyer": "Wojewódzki Ośrodek Dokumentacji Geodezyjnej i Kartograficznej w Katowicach",
+   "kind": "cn-standard",
+   "regions": [
+    "PL22"
+   ],
+   "deadline": "2027-01-13",
+   "generic": "2027-01-07",
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905006-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania dla sieci – Dostawa, wdrożenie, uruchomienie, konfiguracja urządzeń będących elementami systemu bezpieczeństwa informacji i infrastruktury IT oraz OT Miejskich Wodociągów i Kanalizacji w Bydgoszczy - spółka z o.o. Zadanie 2. Część 5.",
+   "buyer": "Miejskie Wodociągi i Kanalizacja w Bydgoszczy - spółka z o.o.",
+   "kind": "can-standard",
+   "regions": [
+    "PL61"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "68000",
+   "currency": "PLN",
+   "tenders": [
+    1
+   ]
+  },
+  {
+   "id": "905102-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi w zakresie wsparcia technicznego – Zapewnienie usług Software Assurance (SA) dla licencji oprogramowania firmy Microsoft",
+   "buyer": "Polska Grupa Górnicza S.A.",
+   "kind": "can-standard",
+   "regions": [
+    "PL22"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "712878.12",
+   "currency": "EUR",
+   "tenders": [
+    3
+   ]
+  },
+  {
+   "id": "905126-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Serwery – Zakup i instalacja serwerów AI",
+   "buyer": "Politechnika Bydgoska im. Jana i Jędrzeja Śniadeckich",
+   "kind": "cn-standard",
+   "regions": [
+    "PL61"
+   ],
+   "deadline": "2027-01-27",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905206-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Rozbudowa istniejącego systemu HIS w placówce medycznej Zamawiającego o dodatkowe funkcjonalności, w tym na potrzeby digitalizacji dokumentacji medycznej oraz wdrożenia rozwiązań AI i podłączenia do centralnego repozytorium danych",
+   "buyer": "Narodowy Instytut Kardiologii Stefana Kardynała Wyszyńskiego - Państwowy Instytut Badawczy",
+   "kind": "can-modif",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "4210160",
+   "currency": "PLN",
+   "tenders": null
+  },
+  {
+   "id": "905211-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania do planowania zasobów przedsiębiorstwa – Wyłonienie Wykonawcy w zakresie dostawy subskrypcji SAP dla Uniwersytetu Jagiellońskiego",
+   "buyer": "Uniwersytet Jagielloński",
+   "kind": "cn-standard",
+   "regions": [
+    "PL21"
+   ],
+   "deadline": "2027-01-15",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905258-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – \"Realizacja projektu pn. Rozwój cyfrowych baz danych, w tym danych o terenach poprzemysłowych w Gminie Wieluń\"",
+   "buyer": "Gmina Wieluń",
+   "kind": "can-standard",
+   "regions": [
+    "PL71"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905593-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi reklamowe i marketingowe – Zakup usług informacyjno-promocyjnych o PR HE w środkach masowego przekazu i/lub mediach i/lub Internecie i/lub różnego rodzaju nośnikach reklamowych, w tym publikacja artykułów o PR HE",
+   "buyer": "Narodowe Centrum Badań i Rozwoju",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-02-01",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905641-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Projekt i realizacja badań oraz rozwój – Kompleksowa usługa CRO (Contract Research Organization) w niekomercyjnym badaniu klinicznym w ramach Projektu pod nazwą „Nowatorskie terapie genowe w leczeniu choroby Parkinsona oraz innych zaburzeń neurodegeneracyjnych”",
+   "buyer": "Mazowiecki Szpital Bródnowski Spółka z ograniczoną odpowiedzialnością",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-01-22",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905824-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Urządzenia sieciowe – Dostawa infrastruktury aktywnej sieci LAN i WLAN w Nowym Szpitalu DCOPiH wraz z kompleksowym wdrożeniem.",
+   "buyer": "Dolnośląskie Centrum Onkologii, Pulmonologii i Hematologii",
+   "kind": "cn-standard",
+   "regions": [
+    "PL51"
+   ],
+   "deadline": "2027-02-08",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905867-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Świadczenie usług wsparcia technicznego środowiska IT",
+   "buyer": "Województwo Łódzkie",
+   "kind": "cn-standard",
+   "regions": [
+    "PL71"
+   ],
+   "deadline": "2027-01-04",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905932-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi w zakresie konserwacji i napraw oprogramowania – Serwis systemów TELCO w PGE Gryfino Dolna Odra sp. z o.o.",
+   "buyer": "PGE Gryfino Dolna Odra sp. z o.o.",
+   "kind": "cn-standard",
+   "regions": [
+    "PL42"
+   ],
+   "deadline": "2027-01-14",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "905949-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi doradcze w zakresie oprogramowania – Zakup usług utrzymania i rozwoju platformy aplikacyjnej stanowiącej podstawę zintegrowanego systemu zarządzania Uniwersytetu Warszawskiego",
+   "buyer": "Uniwersytet Warszawski",
+   "kind": "can-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "7983240",
+   "currency": "PLN",
+   "tenders": [
+    2
+   ]
+  },
+  {
+   "id": "906008-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Zakup systemu finansowo - księgowego oraz kadrowo - płacowego na potrzeby Powiatu \"Tarnogórski do e-usług - rozwój i integracja e-usług w Powiecie Tarnogórskim\"",
+   "buyer": "POWIAT TARNOGÓRSKI",
+   "kind": "cn-standard",
+   "regions": [
+    "PL22"
+   ],
+   "deadline": "2027-02-04",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906054-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Zakup systemu ERP kadrowo-płacowo-ewidencyjnego",
+   "buyer": "MIASTO STOŁECZNE WARSZAWA - STRAŻ MIEJSKA MIASTA STOŁECZNEGO WARSZAWY",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-01-12",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906059-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Różne meble i wyposażenie – Ekspozycja multimedialna na zamku w Uniejowie",
+   "buyer": "Przedsiębiorstwo Gospodarki Komunalnej Termy Uniejów Sp. z o.o. w Uniejowie",
+   "kind": "cn-standard",
+   "regions": [
+    "PL71"
+   ],
+   "deadline": "2027-01-15",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906098-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi w zakresie wsparcia technicznego – Świadczenie usługi odnowienia Serwisu Gwarancyjnego Producenta oraz świadczenie Wsparcia Technicznego Wykonawcy dla urządzeń infrastruktury Firewall Check Point na okres 36 miesięcy",
+   "buyer": "Polska Wytwórnia Papierów Wartościowych S.A.",
+   "kind": "can-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "1978715.76",
+   "currency": "PLN",
+   "tenders": [
+    1
+   ]
+  },
+  {
+   "id": "906174-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi audytu komputerowego i testowania komputerów – Cyberbezpieczne wodociągi w Gminie Rajgród",
+   "buyer": "Zakład Gospodarki Komunalnej i Mieszkaniowej w Rajgrodzie",
+   "kind": "can-standard",
+   "regions": [
+    "PL84"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "1239999",
+   "currency": "PLN",
+   "tenders": [
+    5,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "906242-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Dostawa licencji oprogramowania i aktualizacji oprogramowania",
+   "buyer": "Zespół Opieki Zdrowotnej w Oławie",
+   "kind": "can-standard",
+   "regions": [
+    "PL51"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "352000",
+   "currency": "PLN",
+   "tenders": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "906267-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi archiwizacji komputerowej i konwersji katalogów – Usługa systemu IaaS w Data Center w modelu Dedicated Private Cloud wraz z kolokacją",
+   "buyer": "Śląskie Centrum Chorób Serca w Zabrzu",
+   "kind": "cn-standard",
+   "regions": [
+    "PL22"
+   ],
+   "deadline": "2027-01-12",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906403-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Dostawcy usług aplikacyjnych – Zakup usługi dostępu do platformy przeznaczonej do obsługi wielokanałowej komunikacji z klientami System OMNICHANNEL",
+   "buyer": "Zakład Ubezpieczeń Społecznych",
+   "kind": "cn-standard",
+   "regions": [],
+   "deadline": "2027-01-29",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906434-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi internetowe – Świadczenie usługi dostępu do sieci Internet w latach 2027-2030",
+   "buyer": "Centrum Informatyki Resortu Finansów",
+   "kind": "cn-standard",
+   "regions": [
+    "PL92"
+   ],
+   "deadline": "2027-01-12",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906451-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi przetwarzania danych – Aktualizacja Bazy Danych Obiektów Topograficznych (BDOT10k) wraz z opracowaniem obiektów kategorii rzeźba terenu wybranych powiatów województwa mazowieckiego",
+   "buyer": "Województwo Mazowieckie",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-02-02",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906453-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi w zakresie wsparcia technicznego – Świadczenie usługi serwisu dla urządzeń i oprogramowania urządzeń sieciowych – urządzenia balansujące ruch",
+   "buyer": "Centrum Informatyki Resortu Finansów",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91",
+    "PL92"
+   ],
+   "deadline": "2027-01-05",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906548-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi bazy danych – Cyfryzacja materiałów państwowego zasobu geodezyjnego i kartograficznego w celu ich udostępniania” realizowana w ramach Projektu „Rozwiązania cyfrowe dla mazowieckiej administracji” (Projekt RoCy) – tura 1.",
+   "buyer": "Województwo Mazowieckie",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-01-15",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "906834-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Urządzenia komputerowe – Dostawa wraz z uruchomieniem rozwiązań w zakresie IT i OT w ramach projektu Cyberbezpieczny Wodociąg realizowanego w ramach Inwestycji C3.1.1 „Cyberbezpieczeństwo – CyberPL”, finansowanego z Krajowego Planu Odbudowy i Zwiększania Odporności.",
+   "buyer": "EkoGłog Sp. z.o.o.",
+   "kind": "can-standard",
+   "regions": [
+    "PL82"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "900476",
+   "currency": "PLN",
+   "tenders": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "907167-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Serwery – Zakup rozwiązania wysoko wydajnościowego przeznaczonego do realizacji zadań z zakresu sztucznej inteligencji wraz z opieką serwisową",
+   "buyer": "Zakład Ubezpieczeń Społecznych",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-01-29",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
+  },
+  {
+   "id": "907177-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Zakup usługi wsparcia technicznego systemu Imagicle Stone Fax",
+   "buyer": "Komenda Główna Policji",
+   "kind": "can-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": null,
+   "generic": null,
+   "amount": "1189410",
+   "currency": "PLN",
+   "tenders": [
+    1
+   ]
+  },
+  {
+   "id": "907316-2026",
+   "date": "2026-12-29",
+   "title": "Polska – Pakiety oprogramowania i systemy informatyczne – Dostawa, wdrożenie oraz zapewnienie wsparcia technicznego dla systemu zarządzania cyklem życia certyfikatów (CLM) w Banku Gospodarstwa Krajowego",
+   "buyer": "Bank Gospodarstwa Krajowego",
+   "kind": "cn-standard",
+   "regions": [
+    "PL91"
+   ],
+   "deadline": "2027-01-14",
+   "generic": null,
+   "amount": null,
+   "currency": null,
+   "tenders": null
   }
  ],
  "history": [
+  {
+   "at": "2026-12-29T20:02:42+00:00",
+   "notices": 99,
+   "mapped": 95,
+   "dated": 56,
+   "conflicts": 2,
+   "awards": 35,
+   "bids": 31
+  },
   {
    "at": "2026-12-28T22:34:22+00:00",
    "notices": 101,
