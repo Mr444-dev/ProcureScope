@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "days": [
-  "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
- "query": "publication-date = (20261225 <> 20261231) AND classification-cpv = 72* AND place-of-performance IN (POL)",
+ "query": "publication-date = (20261226 <> 20270101) AND classification-cpv = 72* AND place-of-performance IN (POL)",
  "hashes": [
-  "51a38d8aac980461143d850d67214e55553595a07b75149f513e21b537ac20aa"
+  "c70c84d47f52617ab0a4c09c407398dac5558719e8ffe4470714de8ea7bf104b"
  ],
- "fetched": "2026-12-31T19:55:32+00:00",
+ "fetched": "2027-01-01T19:56:25+00:00",
  "quality": {
   "notices": 103,
   "mapped": 100,
@@ -1641,6 +1641,15 @@
   }
  ],
  "history": [
+  {
+   "at": "2027-01-01T19:56:25+00:00",
+   "notices": 103,
+   "mapped": 100,
+   "dated": 66,
+   "conflicts": 2,
+   "awards": 30,
+   "bids": 29
+  },
   {
    "at": "2026-12-31T19:55:32+00:00",
    "notices": 103,
